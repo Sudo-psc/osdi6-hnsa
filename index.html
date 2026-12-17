@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OSDI-6 — Como responder ao questionário de triagem</title>
+<meta name="description" content="Explicação em áudio e vídeo sobre o questionário OSDI-6 de triagem da superfície ocular. Centro de Especialidades Médicas do HNSA — Dr. Philipe Saraiva Cruz.">
+<style>
+  :root{
+    --ink:#0b1a2b;
+    --ink-2:#1f3550;
+    --paper:#ffffff;
+    --soft:#eef3f8;
+    --line:#0b1a2b;
+    --accent:#0a4d8c;
+    --accent-2:#083a6b;
+    --ok:#0b6b3a;
+    --warn:#8a4b00;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{font-size:20px}
+  body{
+    margin:0;
+    background:#dfe7ef;
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.5;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:820px;margin:0 auto;padding:0 16px 48px}
+  header.top{
+    background:var(--ink);
+    color:#fff;
+    padding:18px 16px;
+  }
+  header.top .inner{max-width:820px;margin:0 auto;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .logo-ph{
+    width:64px;height:64px;border:2px dashed #9fc3e6;border-radius:10px;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;line-height:1.1;text-align:center;color:#cfe3f7;flex:0 0 auto;
+  }
+  header.top h1{font-size:1.05rem;margin:0;font-weight:800;letter-spacing:.2px}
+  header.top p{margin:2px 0 0;font-size:.8rem;color:#cfe3f7}
+  main{background:var(--paper);border-radius:0 0 var(--radius) var(--radius);padding:22px 18px 28px;box-shadow:0 2px 0 rgba(0,0,0,.08)}
+  h2{font-size:1.35rem;line-height:1.25;margin:0 0 10px}
+  h3{font-size:1.05rem;margin:26px 0 8px;padding-top:6px;border-top:3px solid var(--ink)}
+  p{margin:0 0 12px}
+  .lead{font-size:1.05rem}
+  .card{background:var(--soft);border:2px solid var(--ink);border-radius:var(--radius);padding:16px;margin:16px 0}
+  .card h3{border:0;margin:0 0 10px;padding:0;font-size:1.1rem}
+  button{
+    font:inherit;font-weight:700;cursor:pointer;
+    background:var(--accent);color:#fff;border:2px solid var(--accent-2);
+    border-radius:12px;padding:14px 18px;min-height:56px;
+  }
+  button:hover{background:var(--accent-2)}
+  button:focus-visible{outline:4px solid #ffb000;outline-offset:3px}
+  button.secondary{background:#fff;color:var(--ink);border-color:var(--ink)}
+  button.secondary:hover{background:#e6edf5}
+  button[disabled]{opacity:.55;cursor:not-allowed}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .status{font-size:.85rem;color:var(--ink-2);margin-top:8px;min-height:1.2em}
+  .transcript{background:#fff;border:2px solid var(--ink);border-radius:10px;padding:12px 14px;margin-top:12px;font-size:.92rem}
+  .transcript strong{display:block;margin-bottom:4px}
+  canvas{width:100%;height:auto;display:block;border-radius:10px;border:2px solid var(--ink);background:#0b1a2b}
+  .video-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  .progress{flex:1 1 180px;height:14px;background:#c9d6e3;border-radius:99px;overflow:hidden;border:1px solid var(--ink)}
+  .progress > i{display:block;height:100%;width:0;background:var(--accent)}
+  .time{font-variant-numeric:tabular-nums;font-size:.85rem;min-width:96px;text-align:right}
+  .caption{background:#0b1a2b;color:#fff;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:.95rem;min-height:3.2em}
+  ol.steps{padding-left:1.3em;margin:0 0 8px}
+  ol.steps li{margin-bottom:8px}
+  .q{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
+  .q .qt{font-weight:800;margin-bottom:8px}
+  .opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .opts label{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    border:2px solid var(--ink);border-radius:10px;padding:8px 4px;cursor:pointer;
+    font-size:.72rem;text-align:center;line-height:1.15;min-height:64px;background:#fff;
+  }
+  .opts input{width:22px;height:22px;accent-color:var(--accent)}
+  .opts label:has(input:checked){background:#d7e8fb;border-color:var(--accent-2)}
+  .score-box{display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:12px}
+  .score-num{font-size:2rem;font-weight:900;font-variant-numeric:tabular-nums}
+  .badge{display:inline-block;padding:6px 12px;border-radius:99px;font-weight:800;font-size:.9rem;border:2px solid var(--ink);background:#fff}
+  .badge.normal{background:#d9f2e3;border-color:var(--ok);color:#064a28}
+  .badge.leve{background:#fff3cc;border-color:#8a6d00;color:#5c4800}
+  .badge.moderado{background:#ffe0c2;border-color:#a04a00;color:#6b3000}
+  .badge.grave{background:#ffd6d6;border-color:#a00;color:#7a0000}
+  .note{font-size:.82rem;color:var(--ink-2)}
+  footer.foot{background:var(--ink);color:#cfe3f7;padding:18px 16px;font-size:.8rem}
+  footer.foot .inner{max-width:820px;margin:0 auto}
+  footer.foot a{color:#fff}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:560px){
+    html{font-size:18px}
+    .opts{grid-template-columns:repeat(5,1fr);gap:4px}
+    .opts label{font-size:.62rem;padding:6px 2px}
+  }
+  @media print{
+    body{background:#fff}
+    .card,button,.video-controls{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="inner">
+    <div class="logo-ph" aria-hidden="true">LOGO<br>HNSA<br>[CONFIRMAR]</div>
+    <div>
+      <h1>Centro de Especialidades Médicas do HNSA</h1>
+      <p>Dr. Philipe Saraiva Cruz · Oftalmologia · CRM-MG 69.870 · RQE 71.903</p>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<main>
+
+  <h2>OSDI-6 — Questionário de triagem da superfície ocular</h2>
+  <p class="lead">Este é um questionário curto, com <strong>6 perguntas</strong>, sobre o conforto dos seus olhos. Ele ajuda o médico a entender como seus olhos estão se sentindo.</p>
+  <p>Não é um exame e <strong>não dá diagnóstico</strong>. Não existe resposta certa ou errada. Responda com sinceridade, pensando nos <strong>últimos 7 dias</strong>.</p>
+
+  <!-- ================= ÁUDIO ================= -->
+  <section class="card" aria-labelledby="audio-title">
+    <h3 id="audio-title">1. Ouça a explicação</h3>
+    <div class="row">
+      <button id="btn-audio" type="button" aria-describedby="audio-status">▶ Ouvir explicação</button>
+      <button id="btn-audio-stop" type="button" class="secondary" disabled>■ Parar</button>
+    </div>
+    <p id="audio-status" class="status" role="status" aria-live="polite">Toque no botão para ouvir em português.</p>
+    <div class="transcript" id="transcript">
+      <strong>Transcrição do áudio</strong>
+      <span id="transcript-text">O questionário OSDI-6 tem seis perguntas sobre os seus olhos na última semana. Para cada pergunta, marque uma única opção: nenhum dia, um a dois dias, três a quatro dias, cinco a seis dias, ou os sete dias da semana. Se você não dirige à noite, marque a opção "não se aplica". Não existe resposta certa. Entregue a folha preenchida na recepção.</span>
+    </div>
+  </section>
+
+  <!-- ================= VÍDEO ================= -->
+  <section class="card" aria-labelledby="video-title">
+    <h3 id="video-title">2. Assista ao vídeo (30 segundos)</h3>
+    <canvas id="video" width="1280" height="720" role="img" aria-label="Vídeo animado de 30 segundos explicando como preencher o questionário OSDI-6"></canvas>
+    <div class="video-controls">
+      <button id="btn-video" type="button">▶ Reproduzir</button>
+      <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+      <span class="time" id="time">0:00 / 0:30</span>
+    </div>
+    <div class="caption" id="caption" aria-live="polite">Pressione “Reproduzir” para ver o vídeo com legendas.</div>
+    <p class="note">O vídeo tem 30 segundos e funciona sem internet. As legendas aparecem na tela e abaixo do vídeo.</p>
+  </section>
+
+  <!-- ================= COMO RESPONDER ================= -->
+  <section aria-labelledby="how-title">
+    <h3 id="how-title">3. Como responder no papel</h3>
+    <ol class="steps">
+      <li>Escreva seu <strong>nome</strong> (ou iniciais), a <strong>data</strong> e o <strong>número de atendimento</strong>.</li>
+      <li>Leia cada pergunta pensando na <strong>última semana</strong>.</li>
+      <li>Marque com um <strong>X</strong> apenas <strong>uma</strong> das cinco opções de cada pergunta.</li>
+      <li>Se a pergunta não se aplicar a você (por exemplo, você não dirige à noite), marque <strong>“não se aplica”</strong>.</li>
+      <li>Entregue a folha na recepção. O médico calcula o escore.</li>
+    </ol>
+  </section>
+
+  <!-- ================= SIMULADOR ================= -->
+  <section aria-labelledby="sim-title">
+    <h3 id="sim-title">4. Simulador (opcional)</h3>
+    <p class="note">Use apenas para entender como funciona. No consultório, o preenchimento é no papel.</p>
+    <div id="sim"></div>
+    <div class="score-box">
+      <div>
+        <div class="note">Soma dos itens</div>
+        <div class="score-num" id="sum">—</div>
+      </div>
+      <div>
+        <div class="note">Escore OSDI (0–100)</div>
+        <div class="score-num" id="score">—</div>
+      </div>
+      <div>
+        <div class="note">Classificação</div>
+        <span class="badge" id="classif">—</span>
+      </div>
+    </div>
+    <p class="note" id="sim-note">Responda as 6 perguntas para ver o resultado.</p>
+  </section>
+
+  <p class="note" style="margin-top:22px">Este material é um instrumento de triagem e <strong>não substitui a avaliação médica</strong>. Em caso de dor intensa, perda de visão ou vermelhidão importante, procure atendimento.</p>
+
+</main>
+</div>
+
+<footer class="foot">
+  <div class="inner">
+    <p><strong>Centro de Especialidades Médicas do HNSA</strong> · Caratinga/MG · [CONFIRMAR endereço] · [CONFIRMAR telefone]</p>
+    <p>Dr. Philipe Saraiva Cruz · CRM-MG 69.870 · RQE 71.903 · CRM-SC 44.633 · RQE 30.355</p>
+    <p>Página de apoio ao paciente. Funciona offline após carregada. Nenhum dado é enviado ou armazenado.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ ÁUDIO (Web Speech API) ============ */
+  var NARRATION = "O questionário OSDI-6 tem seis perguntas sobre os seus olhos na última semana. " +
+    "Para cada pergunta, marque uma única opção: nenhum dia, um a dois dias, três a quatro dias, cinco a seis dias, ou os sete dias da semana. " +
+    "Se você não dirige à noite, marque a opção não se aplica. " +
+    "Não existe resposta certa. Responda com sinceridade. " +
+    "Entregue a folha preenchida na recepção.";
+
+  var btnAudio = document.getElementById("btn-audio");
+  var btnStop  = document.getElementById("btn-audio-stop");
+  var statusEl = document.getElementById("audio-status");
+  var synth = window.speechSynthesis || null;
+  var utter = null;
+
+  function pickVoice(){
+    if(!synth) return null;
+    var vs = synth.getVoices() || [];
+    var pt = vs.filter(function(v){ return /^pt(-|_)?/i.test(v.lang || ""); });
+    if(!pt.length) return null;
+    var br = pt.filter(function(v){ return /pt[-_]BR/i.test(v.lang); });
+    return (br[0] || pt[0]);
+  }
+
+  function setStatus(t){ statusEl.textContent = t; }
+
+  if(!synth){
+    btnAudio.disabled = true;
+    setStatus("Seu navegador não tem leitura em voz alta. Leia a transcrição abaixo.");
+  } else {
+    if(synth.getVoices().length === 0){
+      synth.addEventListener && synth.addEventListener("voiceschanged", function(){ /* vozes carregam depois */ });
+    }
+    btnAudio.addEventListener("click", function(){
+      try{
+        synth.cancel();
+        utter = new SpeechSynthesisUtterance(NARRATION);
+        utter.lang = "pt-BR";
+        utter.rate = 0.95;
+        utter.pitch = 1.0;
+        var v = pickVoice();
+        if(v){ utter.voice = v; }
+        utter.onstart = function(){ setStatus("Falando…"); btnStop.disabled = false; };
+        utter.onend   = function(){ setStatus("Fim do áudio. Você pode ouvir de novo."); btnStop.disabled = true; };
+        utter.onerror = function(){ setStatus("Não foi possível falar agora. Leia a transcrição abaixo."); btnStop.disabled = true; };
+        synth.speak(utter);
+        if(!v){ setStatus("Falando… (voz padrão do sistema)"); }
+      }catch(e){
+        setStatus("Não foi possível falar agora. Leia a transcrição abaixo.");
+      }
+    });
+    btnStop.addEventListener("click", function(){
+      try{ synth.cancel(); }catch(e){}
+      setStatus("Áudio interrompido.");
+      btnStop.disabled = true;
+    });
+  }
+
+  /* ============ VÍDEO 30 s (Canvas) ============ */
+  var DURATION = 30.0; // segundos
+  var cv = document.getElementById("video");
+  var ctx = cv.getContext("2d");
+  var btnVideo = document.getElementById("btn-video");
+  var bar = document.getElementById("bar");
+  var timeEl = document.getElementById("time");
+  var capEl = document.getElementById("caption");
+
+  var SCENES = [
+    { t0:0,  t1:5,  title:"OSDI-6", sub:"Triagem da superfície ocular", cap:"OSDI-6: seis perguntas sobre o conforto dos seus olhos." },
+    { t0:5,  t1:11, title:"Pense na ÚLTIMA SEMANA", sub:"Responda com sinceridade", cap:"Pense nos últimos sete dias." },
+    { t0:11, t1:18, title:"Marque UMA opção", sub:"Nenhum dia · 1–2 · 3–4 · 5–6 · 7 dias", cap:"Para cada pergunta, marque uma única opção." },
+    { t0:18, t1:24, title:"Não existe resposta certa", sub:"Se não se aplica, marque “não se aplica”", cap:"Não existe resposta certa. Se não se aplica, marque “não se aplica”." },
+    { t0:24, t1:30, title:"Entregue na recepção", sub:"O médico calcula o escore", cap:"Entregue a folha na recepção. O médico calcula o escore." }
+  ];
+
+  var playing = false;
+  var t = 0;
+  var last = 0;
+  var raf = null;
+
+  function wrapText(text, maxWidth){
+    var words = text.split(" ");
+    var lines = [];
+    var line = "";
+    for(var i=0;i<words.length;i++){
+      var test = line ? line + " " + words[i] : words[i];
+      if(ctx.measureText(test).width > maxWidth && line){
+        lines.push(line); line = words[i];
+      } else { line = test; }
+    }
+    if(line) lines.push(line);
+    return lines;
+  }
+
+  function sceneAt(sec){
+    for(var i=0;i<SCENES.length;i++){
+      if(sec >= SCENES[i].t0 && sec < SCENES[i].t1) return SCENES[i];
+    }
+    return SCENES[SCENES.length-1];
+  }
+
+  function draw(sec){
+    var W = cv.width, H = cv.height;
+    var s = sceneAt(sec);
+    var local = (sec - s.t0) / (s.t1 - s.t0); // 0..1
+    var ease = Math.min(1, local * 3.2);      // entrada suave
+
+    // fundo
+    var g = ctx.createLinearGradient(0,0,W,H);
+    g.addColorStop(0, "#0b1a2b");
+    g.addColorStop(1, "#123a5e");
+    ctx.fillStyle = g;
+    ctx.fillRect(0,0,W,H);
+
+    // faixa de progresso
+    ctx.fillStyle = "rgba(255,255,255,.14)";
+    ctx.fillRect(0, H-14, W, 14);
+    ctx.fillStyle = "#7fc4ff";
+    ctx.fillRect(0, H-14, W * (sec / DURATION), 14);
+
+    // cabeçalho institucional
+    ctx.fillStyle = "rgba(255,255,255,.72)";
+    ctx.font = "600 30px -apple-system, Segoe UI, Roboto, Arial, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText("Centro de Especialidades Médicas do HNSA", 64, 78);
+
+    // título
+    ctx.textAlign = "center";
+    ctx.globalAlpha = ease;
+    ctx.fillStyle = "#ffffff";
+    var titleSize = s.title.length > 18 ? 78 : 104;
+    ctx.font = "800 " + titleSize + "px -apple-system, Segoe UI, Roboto, Arial, sans-serif";
+    var lines = wrapText(s.title, W - 160);
+    var y = H/2 - (lines.length-1) * (titleSize*0.58) - 20;
+    for(var i=0;i<lines.length;i++){
+      ctx.fillText(lines[i], W/2, y + i * titleSize * 1.12);
+    }
+
+    // subtítulo
+    ctx.font = "600 44px -apple-system, Segoe UI, Roboto, Arial, sans-serif";
+    ctx.fillStyle = "#bfe0ff";
+    var subLines = wrapText(s.sub, W - 200);
+    var sy = y + lines.length * titleSize * 1.12 + 26;
+    for(var j=0;j<subLines.length;j++){
+      ctx.fillText(subLines[j], W/2, sy + j * 56);
+    }
+    ctx.globalAlpha = 1;
+
+    // rodapé do vídeo
+    ctx.textAlign = "left";
+    ctx.font = "600 28px -apple-system, Segoe UI, Roboto, Arial, sans-serif";
+    ctx.fillStyle = "rgba(255,255,255,.65)";
+    ctx.fillText("Dr. Philipe Saraiva Cruz · CRM-MG 69.870", 64, H - 40);
+
+    // contador
+    ctx.textAlign = "right";
+    ctx.fillText(Math.floor(sec) + "s / 30s", W - 64, H - 40);
+  }
+
+  function fmt(sec){
+    var s = Math.floor(sec);
+    return "0:" + (s < 10 ? "0" + s : s);
+  }
+
+  function updateUI(sec){
+    bar.style.width = (sec / DURATION * 100).toFixed(2) + "%";
+    timeEl.textContent = fmt(sec) + " / 0:30";
+    var s = sceneAt(sec);
+    if(capEl.textContent !== s.cap) capEl.textContent = s.cap;
+  }
+
+  function tick(now){
+    if(!playing) return;
+    if(!last) last = now;
+    var dt = (now - last) / 1000;
+    last = now;
+    t += dt;
+    if(t >= DURATION){ t = DURATION; playing = false; btnVideo.textContent = "↻ Reproduzir de novo"; }
+    draw(t);
+    updateUI(t);
+    if(playing){ raf = requestAnimationFrame(tick); }
+  }
+
+  function play(){
+    if(t >= DURATION){ t = 0; }
+    playing = true;
+    last = 0;
+    btnVideo.textContent = "❚❚ Pausar";
+    raf = requestAnimationFrame(tick);
+  }
+  function pause(){
+    playing = false;
+    btnVideo.textContent = "▶ Continuar";
+    if(raf) cancelAnimationFrame(raf);
+  }
+
+  btnVideo.addEventListener("click", function(){
+    if(playing) pause(); else play();
+  });
+
+  draw(0);
+  updateUI(0);
+
+  /* ============ SIMULADOR ============ */
+  var ITEMS = [
+    "Claridade incomoda os olhos",
+    "Sensação de areia nos olhos",
+    "Ardência nos olhos",
+    "Visão embaçada",
+    "Visão ruim",
+    "Dirigir à noite"
+  ];
+  var OPTS = [
+    { v:0, l:"Nenhum dia" },
+    { v:1, l:"1 a 2 dias" },
+    { v:2, l:"3 a 4 dias" },
+    { v:3, l:"5 a 6 dias" },
+    { v:4, l:"7 dias" }
+  ];
+
+  var sim = document.getElementById("sim");
+  var answers = new Array(ITEMS.length).fill(null);
+
+  ITEMS.forEach(function(q, qi){
+    var box = document.createElement("div");
+    box.className = "q";
+    var qt = document.createElement("div");
+    qt.className = "qt";
+    qt.textContent = (qi+1) + ". " + q;
+    box.appendChild(qt);
+    var opts = document.createElement("div");
+    opts.className = "opts";
+    OPTS.forEach(function(o){
+      var lab = document.createElement("label");
+      var inp = document.createElement("input");
+      inp.type = "radio";
+      inp.name = "q" + qi;
+      inp.value = o.v;
+      inp.setAttribute("aria-label", q + " — " + o.l);
+      inp.addEventListener("change", function(){
+        answers[qi] = o.v;
+        recalc();
+      });
+      var sp = document.createElement("span");
+      sp.textContent = o.l;
+      lab.appendChild(inp);
+      lab.appendChild(sp);
+      opts.appendChild(lab);
+    });
+    box.appendChild(opts);
+    sim.appendChild(box);
+  });
+
+  var sumEl = document.getElementById("sum");
+  var scoreEl = document.getElementById("score");
+  var classEl = document.getElementById("classif");
+  var simNote = document.getElementById("sim-note");
+
+  function recalc(){
+    var answered = answers.filter(function(a){ return a !== null; }).length;
+    if(answered === 0){
+      sumEl.textContent = "—"; scoreEl.textContent = "—";
+      classEl.textContent = "—"; classEl.className = "badge";
+      simNote.textContent = "Responda as 6 perguntas para ver o resultado.";
+      return;
+    }
+    var sum = answers.reduce(function(acc,a){ return acc + (a === null ? 0 : a); }, 0);
+    var score = Math.round((sum * 25 / 6) * 10) / 10;
+    sumEl.textContent = sum + " / 24";
+    scoreEl.textContent = score.toFixed(1);
+    var cls, label;
+    if(score <= 12){ cls = "normal"; label = "Normal (0–12)"; }
+    else if(score <= 22){ cls = "leve"; label = "Leve (13–22)"; }
+    else if(score <= 32){ cls = "moderado"; label = "Moderado (23–32)"; }
+    else { cls = "grave"; label = "Grave (33–100)"; }
+    classEl.textContent = label;
+    classEl.className = "badge " + cls;
+    simNote.textContent = answered < 6
+      ? "Faltam " + (6 - answered) + " pergunta(s). O valor abaixo é parcial."
+      : "Resultado apenas informativo. O médico interpreta o escore junto com o exame.";
+  }
+})();
+</script>
+</body>
+</html>
