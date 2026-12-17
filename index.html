@@ -74,6 +74,7 @@
   .q{border:2px solid var(--ink);border-radius:12px;padding:12px 14px;margin:10px 0;background:#fff}
   .q .qt{font-weight:800;margin-bottom:8px}
   .opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+  .opts.six{grid-template-columns:repeat(6,1fr)}
   .opts label{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
     border:2px solid var(--ink);border-radius:10px;padding:8px 4px;cursor:pointer;
@@ -418,6 +419,7 @@
     { v:3, l:"5 a 6 dias" },
     { v:4, l:"7 dias" }
   ];
+  var NA = { v:"na", l:"Não se aplica" };
 
   var sim = document.getElementById("sim");
   var answers = new Array(ITEMS.length).fill(null);
@@ -430,8 +432,9 @@
     qt.textContent = (qi+1) + ". " + q;
     box.appendChild(qt);
     var opts = document.createElement("div");
-    opts.className = "opts";
-    OPTS.forEach(function(o){
+    opts.className = (qi === 5) ? "opts six" : "opts";
+    var list = (qi === 5) ? OPTS.concat([NA]) : OPTS;
+    list.forEach(function(o){
       var lab = document.createElement("label");
       var inp = document.createElement("input");
       inp.type = "radio";
@@ -458,16 +461,17 @@
   var simNote = document.getElementById("sim-note");
 
   function recalc(){
-    var answered = answers.filter(function(a){ return a !== null; }).length;
+    var valid = answers.filter(function(a){ return a !== null && a !== "na"; });
+    var answered = valid.length;
     if(answered === 0){
       sumEl.textContent = "—"; scoreEl.textContent = "—";
       classEl.textContent = "—"; classEl.className = "badge";
       simNote.textContent = "Responda as 6 perguntas para ver o resultado.";
       return;
     }
-    var sum = answers.reduce(function(acc,a){ return acc + (a === null ? 0 : a); }, 0);
-    var score = Math.round((sum * 25 / 6) * 10) / 10;
-    sumEl.textContent = sum + " / 24";
+    var sum = valid.reduce(function(acc,a){ return acc + a; }, 0);
+    var score = Math.round((sum * 25 / answered) * 10) / 10;
+    sumEl.textContent = sum + " / " + (answered * 4);
     scoreEl.textContent = score.toFixed(1);
     var cls, label;
     if(score <= 12){ cls = "normal"; label = "Normal (0–12)"; }
@@ -476,8 +480,9 @@
     else { cls = "grave"; label = "Grave (33–100)"; }
     classEl.textContent = label;
     classEl.className = "badge " + cls;
-    simNote.textContent = answered < 6
-      ? "Faltam " + (6 - answered) + " pergunta(s). O valor abaixo é parcial."
+    var missing = answers.filter(function(a){ return a === null; }).length;
+    simNote.textContent = missing > 0
+      ? "Faltam " + missing + " pergunta(s). O valor abaixo é parcial."
       : "Resultado apenas informativo. O médico interpreta o escore junto com o exame.";
   }
 })();
